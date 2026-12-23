@@ -1,19 +1,47 @@
 name: Release
 
-# Push a tag like v0.4.0 to publish a GitHub release (and, once the package is listed, a foundryvtt.com version).
+# A new version number in module.json on main publishes a GitHub release and creates its tag.
+# Every other push to main does nothing here. Pushing a tag like v0.2.0 by hand still works too.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+
+concurrency:
+  group: release
 
 permissions:
   contents: write
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.decide.outputs.version }}
+      release: ${{ steps.decide.outputs.release }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Is this a new version?
+        id: decide
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            printf 'version=%s\nrelease=true\n' "${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            git ls-remote --tags origin > tags.txt
+            node tools/release-version.mjs < tags.txt >> "$GITHUB_OUTPUT"
+          fi
+
   release:
+    needs: version
+    if: ${{ needs.version.outputs.release == 'true' }}
     runs-on: ubuntu-latest
     env:
       # Optional. Set this repository secret only after the package exists on foundryvtt.com.
       FOUNDRY_PACKAGE_TOKEN: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -21,10 +49,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
 
-      - name: Read version from the tag
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - run: npm test
 
       - name: Build module.json and module.zip
         run: node tools/package.mjs --version "$VERSION" --repo "$GITHUB_REPOSITORY"
@@ -41,6 +67,8 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
           body_path: notes.md
           files: |
             dist/module.json

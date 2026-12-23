@@ -30,7 +30,7 @@ That URL is what people paste into Foundry's **Install Module → Manifest URL**
 
 1. Change the code, run `npm test`, and try it in Foundry (checklist in `docs/DEVELOPMENT.md`).
 2. Add `## [0.4.0]` at the top of `CHANGELOG.md`. Set `"version": "0.4.0"` in `module.json` and `package.json`; the manifest test fails if they disagree. In `module.json`, also change the `download` URL to `v0.4.0` (the release build does this too, but the test checks the file).
-3. Commit, then `git tag v0.4.0` and `git push origin main v0.4.0`.
+3. Set the same version in `module.json` (`version` and `download`), `package.json` and `package-lock.json`, commit, and push to `main`. The workflow sees the new version number, runs the tests, and publishes the release with its tag. A push that doesn't change the version releases nothing. Pushing a tag by hand still works.
 
 For a Foundry version that needs a different code path, branch (for example `foundry-v13`), set `compatibility` in `module.json` on that branch, and release from it with the same tag flow (`v0.3.1-v13` style tags work too).
 
