@@ -31,6 +31,8 @@
       "PrompterChimeHint": "Play a soft sound with those notifications, on this computer only.",
       "PrompterWhisperPlays": "Prompter: sending its private lines plays a beat",
       "PrompterWhisperPlaysHint": "When every private line on a beat card has been sent from the card, the beat is marked played.",
+      "PrompterArrivalCard": "Prompter: place card on arrival",
+      "PrompterArrivalCardHint": "When the party reaches a place on the Atlas and that place has a place note, open its card in the Lens, on this computer.",
       "PrompterAutoOpen": "Prompter: open at login",
       "PrompterAutoOpenHint": "Open the Prompter when you log in while a session is running.",
       "LensFollow": "Lens: follow the table",

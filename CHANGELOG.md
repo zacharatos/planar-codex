@@ -3,6 +3,13 @@
 All notable changes to this module. Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 The release workflow uses the section matching the tag as the GitHub release notes, so keep the `## [x.y.z]` headings exact.
 
+## [0.11.0]
+
+The place card opens by itself when the party arrives.
+
+### Added
+- **The place card on arrival**. When the party reaches a place on the Atlas (*Move the party here*, an `@Atlas[… | move]` button, a portal, dragging the party onto a place) and the place has a place note, its card opens in the Lens by itself: read-alouds with *Show* / *Chat*, who is here, prices, the d6. Only the newest stop of a move, never a stop that is only *near* a place. Setting **Prompter: place card on arrival** (per computer, on by default).
+
 ## [0.10.0]
 
 Codex "Cards", part 4: the Now strip. The two or three cards for here and now, on top of the Prompter.

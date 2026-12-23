@@ -220,6 +220,7 @@ The page's stored HTML is the player version: `[!dm]`, `[!whisper]` and `[!beat]
 | Edit notes in place | per computer | Foundry's edit control opens the in-place editor instead of a window |
 | Double-click to edit | per computer | Double-click a paragraph to edit it |
 | Prompter: notifications | per computer | A notification when something at the table calls for a beat |
+| Prompter: place card on arrival | per computer | When the party reaches an Atlas place that has a place note, its card opens in the Lens (read-alouds in sight) |
 | Prompter: chime | per computer | A soft sound with those notifications |
 | Prompter: sending its private lines plays a beat | world | When every private line on a beat card has been sent from the card, the beat is marked played |
 | Prompter: open at login | per computer | Opens the Prompter when you log in while a session is running |

@@ -30,6 +30,10 @@ export function initPrompter() {
   // Whether "Notes and what the modules saw" is unfolded (per GM user).
   register("prompterFeedOpen", { scope: "user", config: false, type: Boolean, default: true });
   register(FILTER_SETTING, { scope: "user", config: false, type: String, default: "all", onChange: () => PrompterPanel.instance?.renderSoon() });
+  register("prompterArrivalCard", {
+    name: "PLANARCODEX.Settings.PrompterArrivalCard", hint: "PLANARCODEX.Settings.PrompterArrivalCardHint",
+    scope: "client", config: true, type: Boolean, default: true
+  });
   register("prompterAutoOpen", {
     name: "PLANARCODEX.Settings.PrompterAutoOpen", hint: "PLANARCODEX.Settings.PrompterAutoOpenHint",
     scope: "client", config: true, type: Boolean, default: true

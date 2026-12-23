@@ -1,5 +1,5 @@
 # Copilot: read AGENTS.md at the repository root
 
-**Never commit.** Don't run `git commit`, `git add`, `git push`, `git tag`, or any other git command that stages, commits, rewrites or discards changes. Leave every change unstaged; the maintainer reviews and commits it himself with his own message.
+**Show, get a yes, then commit.** Never commit, stage, tag or push a change the maintainer hasn't seen and approved in the conversation. After his yes: commit, push, tag, and check that the release came out. Read-only git (`status`, `diff`, `log`, `show`) is always fine.
 
 Full rules and project orientation: [AGENTS.md](../AGENTS.md).

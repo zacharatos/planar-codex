@@ -299,16 +299,35 @@ const combatantNames = combat => [...new Set((combat?.combatants ?? []).map(c =>
 
 function onRoad() {
   const atlas = api("planar-atlas");
+  let arrived = null;
   for ( const stop of activeStops(atlas) ) {
     if ( known.stops.has(stop.id) ) continue;
     known.stops.add(stop.id);
     // A stop made before this browser started listening is old news (see primedAt).
     if ( olderThan(stop.date, primedAt) ) continue;
     const text = stop.label || "";
-    if ( text ) hear({ kind: "place", text }, { label: localize("Prompter.Source.Atlas") });
+    if ( text ) {
+      hear({ kind: "place", text }, { label: localize("Prompter.Source.Atlas") });
+    }
+    arrived = stop.near ? null : text;
     const when = [stop.day ? localize("Prompter.Event.Day", { day: stop.day }) : "", stop.time].filter(Boolean).join(" · ");
     addEvent("move", localize("Prompter.Source.Atlas"), `→ ${text || localize("Prompter.Somewhere")}${when ? ` (${when})` : ""}`, sheetPage(), { ref: `stop:${stop.id}` });
   }
+  if ( arrived ) openArrivalCard(arrived);
+}
+
+/**
+ * The place card at arrival: when the party reaches a place that has a place note,
+ * its card opens in the Lens by itself, read-alouds first in sight, so the GM doesn't have to look for it.
+ * Only for the newest stop of a batch, only at a place (not "near" one), only on this GM's computer (setting).
+ */
+function openArrivalCard(text) {
+  if ( !game.settings.get(MODULE_ID, "prompterArrivalCard") ) return;
+  const codex = game.modules.get(MODULE_ID)?.api;
+  let card = null;
+  try { card = codex?.placeCard?.(text) ?? null; } catch(err) { console.warn(`${MODULE_ID} | arrival card`, err); }
+  if ( !card ) return;
+  codex.openPlace(card.card?.name || text);
 }
 
 function onWhispers() {

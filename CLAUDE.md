@@ -1,6 +1,6 @@
 # Claude: read AGENTS.md
 
-**Never commit.** Don't run `git commit`, `git add`, `git push`, `git tag`, or any other git command that stages, commits, rewrites or discards changes. Leave every change unstaged in the working tree; the maintainer reviews it and commits it himself with his own message. Read-only git (`status`, `diff`, `log`, `show`) is fine.
+**Show, get a yes, then commit.** Never commit, stage, tag or push a change the maintainer hasn't seen and approved in the conversation. After his yes: commit, push, tag, and check that the release came out. Read-only git (`status`, `diff`, `log`, `show`) is always fine.
 
 The full rules and the project orientation are in AGENTS.md:
 
